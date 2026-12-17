@@ -208,6 +208,10 @@
     .mini b { font-size: 15px; }
     .blocks { display: flex; align-items: flex-end; gap: 3px; height: 56px; margin-top: 14px; }
     .blocks i { flex: 1; background: var(--acc-2); border-radius: 3px 3px 1px 1px; min-height: 2px; opacity: .85; }
+    .res { display: grid; gap: 8px; }
+    .res div { background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .res b { display: block; font-size: 15px; margin-bottom: 2px; }
+    .res span { color: var(--sub); font-size: 12.5px; }
     .lvl { padding: 1px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; }
     .lvl.ok { background: color-mix(in srgb, var(--acc-3) 20%, transparent); color: var(--acc-3); }
     .lvl.busy { background: rgba(212,162,127,.22); color: #c0874f; }
@@ -263,7 +267,7 @@
           <svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M13.5 9.5A5.5 5.5 0 016.5 2.5a5.5 5.5 0 107 7z"/></svg>
         </button>
       </nav>
-      <div class="live" id="live"><i></i><span id="liveText">连接中…</span></div>
+      <div class="live" id="live"><i></i><span id="liveText">最终数据</span></div>
     </div>
   </div>
 
@@ -317,19 +321,25 @@
 
   <section class="two even">
     <div class="panel">
-      <div class="ptitle"><b>币安合约 ANTUSDT</b><span>盘前永续 · <a href="https://www.binance.com/zh-CN/futures/ANTUSDT" target="_blank" rel="noopener">去币安 ↗</a></span></div>
+      <div class="ptitle"><b>纳斯达克首日 · ANT</b><span>美东 2026-11-19 · 美元</span></div>
       <div class="px-row">
-        <div><div class="px" id="pxLast">—</div><div class="pxchg" id="pxChg">&nbsp;</div></div>
-        <svg class="spark" id="spark" viewBox="0 0 240 64" preserveAspectRatio="none"></svg>
+        <div><div class="px">115.10<small>美元</small></div><div class="pxchg up">首日最高 · 较 IPO 价 +38.7%</div></div>
       </div>
-      <div class="mini" id="pxStats"></div>
-      <div class="foot" id="pxNote" style="margin-top:10px">加载中…</div>
+      <div class="mini">
+        <div><span>首笔成交</span><b>111.50（+34.3%）</b></div>
+        <div><span>收盘</span><b>97.17（+17.1%）</b></div>
+        <div><span>最低</span><b>92.72（+11.7%）</b></div>
+        <div><span>币安 ANTUSDT 当日最高</span><b>114.93 USDT</b></div>
+      </div>
+      <div class="foot" style="margin-top:10px">涨跌幅均相对 IPO 价 83 美元；纳斯达克为常规交易时段，ANTUSDT 为币安合约 11/19（UTC）日线。</div>
     </div>
     <div class="panel">
-      <div class="ptitle"><b>BSC 链状态</b><span class="lvl" id="lvl">—</span></div>
-      <div class="mini" id="chainStats"></div>
-      <div class="blocks" id="blocks"></div>
-      <div class="foot" id="chainNote" style="margin-top:10px">加载中…</div>
+      <div class="ptitle"><b>活动结果</b><span>币安钱包 11/19 公告 · <a href="https://www.binance.com/zh-CN/support/announcement/detail/f37d1230c2e542fbb1872fcde3ebf140" target="_blank" rel="noopener">原文 ↗</a></span></div>
+      <div class="res">
+        <div><b>USDC 全额退回</b><span>所有锁定的 USDC 按原路径退回币安钱包，获配用户也全额退回，无需操作</span></div>
+        <div><b>配额免费空投 ANTx</b><span>获得的 IPO 配额有限，按各自认购额比例免费空投到币安钱包地址，11/20 前到账</span></div>
+        <div><b>额外空投 100 万美元 ANTB</b><span>bStocks 代币，每人至少约 6 美元等值，其余按认购额比例分配，11/20 前到现货账户</span></div>
+      </div>
     </div>
   </section>
 
@@ -346,7 +356,7 @@
     <div class="facts">
       <div class="w2"><span>额度档位</span>Alpha 积分 &gt;0 / &gt;40 / &gt;100 / &gt;200 → 2 万 / 10 万 / 20 万 / 50 万，Trenchers 徽章 +5 万</div>
       <div><span>认购窗口</span>11/18 14:00–22:00（北京时间）</div>
-      <div class="half"><span>配售与退款</span>不保证获配；超额按比例配售，未获配 USDC 自动退回</div>
+      <div class="half"><span>配售与退款</span>原定超额按比例配售；实际配额有限，USDC 全额退回、配额免费空投</div>
       <div class="half"><span>代币</span>ANTx（Backed / xStocks），无所有权、投票权、分红权</div>
       <div><span>隐含估值</span>按 83 约 1.50 万亿美元（指示区间 1.26–1.41）</div>
       <div class="w2"><span>合约（BSC · 项目 1050）</span><a class="mono" href="https://bscscan.com/address/0xd1f715a5cbde8aae6592b2ce44e1e26fdc7595b0" target="_blank" rel="noopener"><code>0xd1f715a5cbde8aae6592b2ce44e1e26fdc7595b0</code></a></div>
@@ -364,57 +374,49 @@
     <div class="val-head">
       <div>
         <div class="big2" id="valNow">—</div>
-        <div class="vsub" id="valSub">按币安 ANTUSDT 合约现价折算</div>
+        <div class="vsub" id="valSub">按纳斯达克首日最高价折算</div>
       </div>
       <div class="val-chips" id="valChips"></div>
     </div>
     <div class="scale" id="scale"></div>
-    <div class="foot">色带 = 公告指示价 70–78 USDC 对应的市值区间；蓝线 = IPO 定价 83 美元；橙色 = 合约现价。含费价 = 83 × 1.05 = 87.15。</div>
+    <div class="foot">色带 = 公告指示价 70–78 USDC 对应的市值区间；蓝线 = IPO 定价 83 美元；橙色 = 纳斯达克首日最高价 115.10 美元。</div>
   </section>
 
   <section class="panel">
-    <div class="ptitle"><b>定价与上市倒计时</b><span>北京时间 · 时间点为预计，以官方公告为准</span></div>
+    <div class="ptitle"><b>定价与上市</b><span>美东时间 · 已全部完成</span></div>
     <div class="cds">
-      <div class="cd" data-ts="1795035600">
-        <span class="cdk">IPO 定价</span><b class="cdv">—</b>
+      <div class="cd done">
+        <span class="cdk">IPO 定价</span><b class="cdv">83 美元</b>
         <span class="cdn">美东 11/18 收盘后定价，高于指示区间 70–78</span>
       </div>
-      <div class="cd" data-ts="1795098600">
-        <span class="cdk">纳斯达克上市 · ANT</span><b class="cdv">—</b>
-        <span class="cdn">北京 11/19 22:30 开盘；IPO 首笔成交可能在开盘后数小时</span>
+      <div class="cd done">
+        <span class="cdk">纳斯达克上市 · ANT</span><b class="cdv">首笔 111.50 美元</b>
+        <span class="cdn">11/19 上市，首笔成交约在美东 11:50（北京 11/20 00:50），较 IPO 价 +34.3%</span>
       </div>
-      <div class="cd" data-ts="1795105800">
-        <span class="cdk">ANTx 最早发放</span><b class="cdv">—</b>
-        <span class="cdn">公告：纳斯达克开盘后至少 2 小时，即北京 11/20 00:30 之后</span>
+      <div class="cd done">
+        <span class="cdk">首日收盘</span><b class="cdv">97.17 美元</b>
+        <span class="cdn">较 IPO 价 +17.1%；日内最高 115.10、最低 92.72</span>
       </div>
     </div>
   </section>
 
   <section class="foot">
-    <span id="syncText">准备同步…</span>
-    <div class="pb"><i id="syncBar"></i></div>
-    <span>非官方页面，数据直接读取 BSC 链上认购事件（公共 RPC），仅统计 USDC。不构成投资建议。</span>
+    <span id="syncText">读取快照…</span>
+    <span>非官方页面。认购数据为 BSC 链上认购事件的最终快照（全量重扫核对），仅统计 USDC；股价为纳斯达克首日数据。不构成投资建议。</span>
   </section>
 </main>
 
 <script>
 (() => {
   // ---------- 配置 ----------
-  const CONTRACT = '0xd1f715a5cbde8aae6592b2ce44e1e26fdc7595b0';
-  const TOPIC = '0x0ab7333171e736365c6ff550576dc649564b99156b7fbb195d0d4b55bc966e49';
-  const PROJECT = '0x' + (1050).toString(16).padStart(64, '0');
-  const USDC = '8ac76a51cc950d9822d68b83fe1ad97b32cd580d';
   const START_BLOCK = 134259600;           // 14:00 前几秒
   const START_TS = 1794981600;             // 2026-11-18 14:00 北京时间
   const END_TS = 1795010400;               // 2026-11-18 22:00 北京时间
   const WINDOW = END_TS - START_TS;
   const CAP = 5e8;
-  const RPCS = ['https://bsc-rpc.publicnode.com'];
-  const CHUNK = 1500, CONCURRENCY = 4, CONFIRM = 3, POLL_MS = 12000;
-  const CACHE_KEY = 'antx-1050-v3';        // v3：地址键缩短为前 16 位，与 snapshot.json 一致
   const SNAP_V = 3;
-  const FAPI = 'https://fapi.binance.com/fapi/v1', FSYM = 'ANTUSDT';
-  const REF_HI = 78, REF_LO = 70, FEE = 1.05;
+  const REF_HI = 78, REF_LO = 70;
+  const DAY1_HIGH = 115.10;                // 纳斯达克 11/19 首日常规时段最高价
   const IPO_PX = 83;                       // 11/18 美东收盘后公布的 IPO 定价（高于指示区间）
   // 1.26 万亿 / 70 ≈ 180.0 亿，1.41 万亿 / 78 ≈ 180.8 亿（公告四舍五入），取 180.5 亿使两端都还原到公告值
   const SHARES = 18.05e9;
@@ -433,39 +435,10 @@
   const bj = (ts, sec) => { const d = new Date((ts + 8 * 3600) * 1000); const p = (x) => String(x).padStart(2, '0');
     return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + (sec ? ':' + p(d.getUTCSeconds()) : ''); };
   const dur = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + 'h ' : '') + m + 'm'; };
-  const hex = (n) => '0x' + n.toString(16);
-  const isLimit = (e) => /exceed|limit|range/i.test((e && e.message) || '');
-  let rpcIdx = 0;
-  async function rpc(method, params) {
-    let err;
-    for (let i = 0; i < RPCS.length * 2; i++) {
-      const url = RPCS[(rpcIdx + i) % RPCS.length];
-      try {
-        const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-        const j = await r.json();
-        if (j.error) { err = new Error(j.error.message || 'rpc error'); if (isLimit(err)) throw err; continue; }
-        return j.result;
-      } catch (e) { err = e; if (isLimit(e)) throw e; await new Promise((r) => setTimeout(r, 400 * (i + 1))); }
-    }
-    throw err;
-  }
-
-  // ---------- 缓存（IndexedDB，失败则忽略） ----------
-  // 被其他标签页阻塞或无响应时 1.5 秒内放弃，页面照常走快照 + RPC；用完即关闭连接
-  function idb() { return new Promise((res, rej) => { const o = indexedDB.open('antx-monitor', 1);
-    o.onupgradeneeded = () => o.result.createObjectStore('kv'); o.onsuccess = () => res(o.result); o.onerror = () => rej(o.error);
-    o.onblocked = () => rej(new Error('idb blocked')); setTimeout(() => rej(new Error('idb timeout')), 1500); }); }
-  async function load() { try { const db = await idb(); return await new Promise((res) => {
-    const tx = db.transaction('kv'); const q = tx.objectStore('kv').get(CACHE_KEY);
-    q.onsuccess = () => res(q.result); q.onerror = () => res(null); tx.oncomplete = tx.onabort = () => db.close(); }); } catch { return null; } }
-  async function save() { try { const db = await idb(); const tx = db.transaction('kv', 'readwrite'); const st = tx.objectStore('kv');
-    st.put(S, CACHE_KEY); st.delete('antx-1050-v1'); st.delete('antx-1050-v2'); tx.oncomplete = tx.onabort = () => db.close(); } catch {} }
-
-  // ---------- 快照（Pages 构建时每 5 分钟生成，见 scripts/antx-snapshot.mjs） ----------
+  // ---------- 快照（认购结束后归档的最终数据，见 README） ----------
   async function loadSnapshot() {
     try {
-      const r = await fetch('./snapshot.json?t=' + Math.floor(Date.now() / 60000));   // 按分钟绕过 CDN 缓存
+      const r = await fetch('./snapshot.json');
       if (!r.ok) return null;
       const j = await r.json();
       if (j.v !== SNAP_V) return null;
@@ -474,80 +447,6 @@
       j.min.forEach(([m, v]) => { s.min[m] = v; });
       return s;
     } catch { return null; }
-  }
-
-  // ---------- 解码 ----------
-  function apply(log, refBlock, refTs) {
-    const d = log.data.slice(2); const w = (i) => d.slice(64 * i, 64 * i + 64);
-    const tOff = parseInt(w(1), 16) / 32, aOff = parseInt(w(2), 16) / 32;
-    const n = parseInt(w(tOff), 16);
-    let amt = 0;
-    for (let k = 0; k < n; k++) {
-      if (w(tOff + 1 + k).slice(24).toLowerCase() !== USDC) continue;
-      amt += Number(BigInt('0x' + w(aOff + 1 + k)) / 10n ** 12n) / 1e6;
-    }
-    const user = '0x' + log.topics[3].slice(26, 42);   // 地址前 16 位作键，与快照一致
-    const bn = parseInt(log.blockNumber, 16);
-    const ts = log.blockTimestamp ? parseInt(log.blockTimestamp, 16) : Math.round(refTs - (refBlock - bn) * 0.45);
-    const m = Math.floor((ts - START_TS) / 60);
-    S.orders++; S.total += amt;
-    S.addr[user] = (S.addr[user] || 0) + amt;
-    S.cap[user] = parseInt(w(3), 16) / 1e8;          // 该地址的单户额度上限
-    S.min[m] = (S.min[m] || 0) + amt;
-    if (ts > S.lastTs) S.lastTs = ts;
-  }
-
-  async function getLogs(from, to) {
-    try {
-      return await rpc('eth_getLogs', [{ address: CONTRACT, fromBlock: hex(from), toBlock: hex(to), topics: [TOPIC, PROJECT] }]);
-    } catch (e) {
-      if (to > from && isLimit(e)) {
-        const mid = Math.floor((from + to) / 2);
-        return [...await getLogs(from, mid), ...await getLogs(mid + 1, to)];
-      }
-      throw e;
-    }
-  }
-
-  // ---------- 同步 ----------
-  let syncing = false;
-  async function sync() {
-    if (syncing) return; syncing = true;
-    try {
-      const head = parseInt(await rpc('eth_blockNumber', []), 16);
-      const headTs = parseInt((await rpc('eth_getBlockByNumber', [hex(head), false])).timestamp, 16);
-      const target = head - CONFIRM;
-      if (target > S.last) {
-        const ranges = []; for (let b = S.last + 1; b <= target; b += CHUNK) ranges.push([b, Math.min(b + CHUNK - 1, target)]);
-        const results = new Array(ranges.length); let next = 0, done = 0, applied = 0;
-        const big = ranges.length > 2;
-        const flush = () => { // 按顺序应用已到达的区块段，保证 S.last 连续
-          while (applied < ranges.length && results[applied]) {
-            for (const l of results[applied]) apply(l, head, headTs);
-            S.last = ranges[applied][1]; applied++;
-          }        };
-        const worker = async () => {
-          while (next < ranges.length) {
-            const i = next++;
-            results[i] = await getLogs(ranges[i][0], ranges[i][1]);
-            done++; flush();
-            if (big) { $('syncText').textContent = `首次同步历史认购… ${done}/${ranges.length} 段（${fmtInt(S.orders)} 笔）`;
-              $('syncBar').style.width = (done / ranges.length * 100) + '%'; if (done % 4 === 0) render(headTs); }
-          }
-        };
-        await Promise.all(Array.from({ length: Math.min(CONCURRENCY, ranges.length) }, worker));
-        flush(); save();
-      }
-      setStatus(true); render(headTs);
-    } catch (e) { console.error(e); setStatus(false, e.message); }
-    syncing = false;
-  }
-
-  function setStatus(ok, msg) {
-    $('live').className = 'live ' + (ok ? 'on' : 'err');
-    $('liveText').textContent = ok ? `链上实时 · 已同步到 ${S.lastTs ? bj(S.lastTs, true) : '—'}` : 'RPC 出错，自动重试中';
-    if (ok) { $('syncText').textContent = `区块 ${fmtInt(S.last)} · ${fmtInt(Object.keys(S.addr).length)} 个地址 · 每 ${POLL_MS / 1000} 秒刷新`; $('syncBar').style.width = '100%'; }
-    else $('syncText').textContent = '同步失败：' + (msg || '');
   }
 
   // ---------- 渲染 ----------
@@ -599,7 +498,7 @@
     $('winText').textContent = fillTs ? `${bj(fillTs)} 满额结束 · 用时 ${dur(fillTs - START_TS)}`
       : left > 0 ? `已过 ${dur(nowTs - START_TS)} · 剩余 ${dur(left)}` : '认购已结束';
     $('notice').hidden = !fillTs;
-    if (fillTs) $('noticeText').innerHTML = `<b>${bj(fillTs)}</b> 认满 5 亿 · 用时 ${dur(fillTs - START_TS)} · IPO 定价 <b>${IPO_PX} 美元</b>`;
+    if (fillTs) $('noticeText').innerHTML = `<b>${bj(fillTs)}</b> 认满 5 亿 · 用时 ${dur(fillTs - START_TS)} · IPO 定价 <b>${IPO_PX} 美元</b> · USDC 全额退回、配额免费空投`;
     const etaTxt = S.total >= CAP ? '已满额' : !etaTs ? '—' : etaTs > END_TS ? '截止前不满' : bj(etaTs);
     $('rates').innerHTML = [
       ['近 10 分钟速度', fmtCN(r10) + ' /分'], ['近 1 小时速度', fmtCN(r60) + ' /分'],
@@ -642,44 +541,16 @@
     }).join('');
   }
 
-  // ---------- 币安合约价格 ----------
   const pct = (v) => (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
-  async function price() {
-    try {
-      const get = (p) => fetch(FAPI + p).then((r) => r.json()).then((j) => { if (j && j.code) throw new Error(j.msg); return j; });
-      const [t, p, k] = await Promise.all([get('/ticker/24hr?symbol=' + FSYM), get('/premiumIndex?symbol=' + FSYM),
-        get('/klines?symbol=' + FSYM + '&interval=15m&limit=96')]);
-      const last = +t.lastPrice, chg = +t.priceChangePercent;
-      $('pxLast').innerHTML = last.toFixed(2) + '<small>USDT</small>';
-      const el = $('pxChg'); el.className = 'pxchg ' + (chg >= 0 ? 'up' : 'down'); el.textContent = `24h ${pct(chg)}`;
-      $('pxStats').innerHTML = [
-        [`较 IPO 价 ${IPO_PX}`, pct((last / IPO_PX - 1) * 100)],
-        [`较含费 ${(IPO_PX * FEE).toFixed(1)}`, pct((last / (IPO_PX * FEE) - 1) * 100)],
-        ['资金费率', (+p.lastFundingRate * 100).toFixed(4) + '%'],
-        ['24h 成交额', fmtCN(+t.quoteVolume) + ' U'],
-      ].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
-      const cl = k.map((x) => +x[4]); const lo = Math.min(...cl), hi = Math.max(...cl), rg = hi - lo || 1;
-      const pts = cl.map((v, i) => `${(i / (cl.length - 1) * 240).toFixed(1)},${(60 - (v - lo) / rg * 56).toFixed(1)}`).join(' ');
-      const up = cl[cl.length - 1] >= cl[0];
-      $('spark').innerHTML = `<polyline points="${pts}" fill="none" stroke="${up ? 'var(--acc-3)' : '#c2493d'}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
-      renderVal(last);
-      $('pxNote').textContent = `标记价 ${(+p.markPrice).toFixed(2)} · 24h 区间 ${(+t.lowPrice).toFixed(2)}–${(+t.highPrice).toFixed(2)} · 走势为近 24h（15 分钟线）`;
-    } catch (e) {
-      if (!$('scale').innerHTML) renderVal(NaN);
-      $('pxNote').textContent = '无法连接币安合约 API（所在地区可能受限），稍后自动重试';
-    }
-  }
 
   // ---------- 隐含市值 ----------
   const tn = (px) => (px * SHARES / 1e12).toFixed(2);           // 价格 → 万亿美元
   function renderVal(now) {
-    const cost = IPO_PX * FEE;
     const has = Number.isFinite(now) && now > 0;
     $('valNow').innerHTML = has ? `${tn(now)}<small>万亿美元</small>` : '—';
-    $('valSub').textContent = has ? `按币安 ANTUSDT 合约现价 ${now.toFixed(2)} 折算` : '币安合约价格暂不可用，仅显示指示区间';
+    $('valSub').textContent = `按纳斯达克首日最高价 ${now.toFixed(2)} 美元折算`;
     $('valChips').innerHTML = has ? [
       ['较上限 78', pct((now / REF_HI - 1) * 100)], [`较 IPO ${IPO_PX}`, pct((now / IPO_PX - 1) * 100)],
-      [`较含费 ${cost.toFixed(1)}`, pct((now / cost - 1) * 100)],
     ].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('') : '';
     // 刻度范围：覆盖 70、IPO 价与现价，两侧留白
     const lo = Math.min(REF_LO, has ? now : REF_LO) * 0.85, hi = Math.max(IPO_PX, has ? now : IPO_PX) * 1.12;
@@ -695,27 +566,7 @@
       `<div class="lab dn" style="left:${x(REF_LO)}%;transform:translateX(-100%);text-align:right;padding-right:6px"><b>70 USDC</b><br>${tn(REF_LO)} 万亿</div>` +
       `<div class="lab dn" style="left:${x(REF_HI)}%;padding-left:6px"><b>78 USDC</b><br>${tn(REF_HI)} 万亿</div>` +
       up(IPO_PX, 'ipo', `<b>IPO 定价 ${IPO_PX}</b><br>${tn(IPO_PX)} 万亿`, nowRight ? R_AL : L_AL) +
-      (has ? up(now, 'now', `<b>合约 ${now.toFixed(2)}</b><br>${tn(now)} 万亿`, nowRight ? L_AL : R_AL) : '');
-  }
-
-  // ---------- BSC 链状态 ----------
-  async function chain() {
-    try {
-      const [fh, gp, blk] = await Promise.all([rpc('eth_feeHistory', [20, 'latest', [50]]), rpc('eth_gasPrice', []),
-        rpc('eth_getBlockByNumber', ['latest', false])]);
-      const bn = parseInt(blk.number, 16);
-      const old = await rpc('eth_getBlockByNumber', [hex(bn - 200), false]);
-      const bt = (parseInt(blk.timestamp, 16) - parseInt(old.timestamp, 16)) / 200;
-      const r = fh.gasUsedRatio, avg = r.reduce((s, x) => s + x, 0) / r.length;
-      const [cls, txt] = avg < .5 ? ['ok', '畅通'] : avg < .8 ? ['busy', '繁忙'] : ['jam', '拥堵'];
-      const lv = $('lvl'); lv.className = 'lvl ' + cls; lv.textContent = txt;
-      $('chainStats').innerHTML = [
-        ['Gas 价格', (parseInt(gp, 16) / 1e9).toFixed(3) + ' Gwei'], ['近 20 块平均占用', (avg * 100).toFixed(1) + '%'],
-        ['最新区块交易数', String(blk.transactions.length)], ['出块间隔', bt.toFixed(2) + ' 秒'],
-      ].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
-      $('blocks').innerHTML = r.map((x, i) => `<i style="height:${Math.max(3, x * 100)}%" title="区块 ${fmtInt(bn - r.length + 1 + i)}：${(x * 100).toFixed(1)}%"></i>`).join('');
-      $('chainNote').textContent = `近 20 个区块 Gas 占用率（最新 #${fmtInt(bn)}）· 占用 <50% 畅通，50–80% 繁忙，>80% 拥堵`;
-    } catch (e) { $('chainNote').textContent = '链状态获取失败，稍后重试'; }
+      (has ? up(now, 'now', `<b>首日最高 ${now.toFixed(2)}</b><br>${tn(now)} 万亿`, nowRight ? L_AL : R_AL) : '');
   }
 
   let series = [], geom = null;
@@ -773,21 +624,6 @@
   svg.addEventListener('pointerleave', () => { tip.style.display = 'none';
     svg.querySelector('#cx')?.setAttribute('visibility', 'hidden'); svg.querySelector('#cd')?.setAttribute('visibility', 'hidden'); });
 
-  // ---------- 定价 / 上市倒计时 ----------
-  const DONE_TXT = ['83 美元', '已开盘', '已过最早发放时间'];
-  function tickCountdown() {
-    const now = Date.now() / 1000;
-    document.querySelectorAll('.cd').forEach((el, i) => {
-      const left = +el.dataset.ts - now, v = el.querySelector('.cdv');
-      el.classList.toggle('done', left <= 0);
-      if (left <= 0) { v.textContent = DONE_TXT[i] || '已到'; return; }
-      const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = Math.floor(left % 60);   // 不折算天，直接按小时
-      const p = (x) => String(x).padStart(2, '0');
-      v.innerHTML = `${p(h)}<small>时</small>${p(m)}<small>分</small>${p(s)}<small>秒</small>`;
-    });
-  }
-  tickCountdown(); setInterval(tickCountdown, 1000);
-
   // ---------- 深浅色切换 ----------
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const root = document.documentElement;
@@ -803,17 +639,16 @@
 
   // ---------- 启动 ----------
   (async () => {
-    const c = await load();
-    if (c && c.last >= START_BLOCK && c.cap) { S = c; render(); }
-    // 快照比本地缓存新就用快照，之后 sync() 只补快照之后的区块
-    $('syncText').textContent = '读取快照…';
+    renderVal(DAY1_HIGH);
     const snap = await loadSnapshot();
-    if (snap && snap.last > S.last) { S = snap; render(); }
-    price(); chain(); setInterval(price, 15000); setInterval(chain, 15000);
-    await sync();
-    setInterval(sync, POLL_MS);
-    setInterval(() => { if (!syncing) render(Date.now() / 1000); }, 30000);
-    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => render(Date.now() / 1000), 150); });
+    if (!snap) {
+      $('live').className = 'live err'; $('liveText').textContent = '快照加载失败';
+      $('syncText').textContent = '无法读取 snapshot.json，请刷新重试'; return;
+    }
+    S = snap; render();
+    $('liveText').textContent = `最终数据 · 链上截至 ${bj(S.lastTs, true)}`;
+    $('syncText').textContent = `区块 ${fmtInt(S.last)} · ${fmtInt(Object.keys(S.addr).length)} 个地址 · 最终快照`;
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => render(), 150); });
   })();
 })();
 </script>

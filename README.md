@@ -1,6 +1,6 @@
 # anthropic-ipo-monitor
 
-Anthropic IPO 认购看板（非官方）：实时统计币安钱包 ANTx（xStocks）认购的 BSC 链上数据，包括认购总额与速度、地址认购额分布、额度档位分布、币安 ANTUSDT 合约价与隐含市值、定价与上市倒计时。
+Anthropic IPO 认购看板（非官方）：币安钱包 ANTx（xStocks）认购的 BSC 链上最终数据，包括认购总额与速度、地址认购额分布、额度档位分布，以及活动结果、纳斯达克首日价格与隐含市值。活动已结束，页面全部为静态数据，不再请求任何实时接口。
 
 线上地址：https://juiceless.cn/anthropic-ipo-monitor/antx-monitor/
 
@@ -17,13 +17,14 @@ Anthropic IPO 认购看板（非官方）：实时统计币安钱包 ANTx（xSto
 ## 数据来源
 
 - 认购合约：`0xd1f715a5cbde8aae6592b2ce44e1e26fdc7595b0`（BSC，ERC1967 代理），项目 ID 1050，只统计 USDC
-- 链上数据：`bsc-rpc.publicnode.com`（支持大范围 `eth_getLogs`）
-- 合约价格：币安 U 本位合约 `ANTUSDT`（盘前永续）公开接口
+- 链上数据：`bsc-rpc.publicnode.com`（仅生成快照时使用）
+- 活动结果：[币安钱包 2026-11-19 公告](https://www.binance.com/zh-CN/support/announcement/detail/f37d1230c2e542fbb1872fcde3ebf140)——USDC 全额退回，配额按认购比例免费空投 ANTx（11/20 前），另空投 100 万美元 ANTB
+- 首日价格：纳斯达克 ANT 2026-11-19 常规时段，首笔 111.50 / 最高 115.10 / 最低 92.72 / 收盘 97.17；币安 ANTUSDT 当日（UTC）最高 114.93
 - 隐含市值：按公告「70–78 USDC ↔ 1.26–1.41 万亿美元」反推约 180.5 亿股折算
 
 ## 快照
 
-页面打开时先读 `snapshot.json`，再用 RPC 只补快照之后的区块，首次加载约 0.6 MB（gzip）。
+页面只读 `snapshot.json`，首次加载约 0.6 MB（gzip）。
 
 认购已于 2026-11-18 北京时间 18:03 满额结束，最终数据已归档为 [`antx-monitor/snapshot.json`](antx-monitor/snapshot.json)（截至区块 134314245，全量重扫核对）：
 
