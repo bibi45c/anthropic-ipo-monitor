@@ -179,6 +179,7 @@
       border-radius: 50%; background: var(--acc); color: #fff; font-size: 12px; vertical-align: 2px; }
     .notice .nx { flex: 1 1 auto; min-width: 0; color: var(--sub); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .notice .nx b { color: var(--ink); }
+    .notice .nx b.hl { color: var(--acc); font-weight: 800; }
     .more { margin-top: 8px; }
     .more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: var(--sub); font-size: 13px;
       padding: 4px 2px; user-select: none; }
@@ -498,7 +499,7 @@
     $('winText').textContent = fillTs ? `${bj(fillTs)} 满额结束 · 用时 ${dur(fillTs - START_TS)}`
       : left > 0 ? `已过 ${dur(nowTs - START_TS)} · 剩余 ${dur(left)}` : '认购已结束';
     $('notice').hidden = !fillTs;
-    if (fillTs) $('noticeText').innerHTML = `<b>${bj(fillTs)}</b> 认满 5 亿 · 用时 ${dur(fillTs - START_TS)} · IPO 定价 <b>${IPO_PX} 美元</b> · USDC 全额退回、配额免费空投`;
+    if (fillTs) $('noticeText').innerHTML = `<b class="hl">USDC 全额退回、配额免费空投</b> · <b>${bj(fillTs)}</b> 认满 5 亿 · 用时 ${dur(fillTs - START_TS)} · IPO 定价 <b>${IPO_PX} 美元</b>`;
     const etaTxt = S.total >= CAP ? '已满额' : !etaTs ? '—' : etaTs > END_TS ? '截止前不满' : bj(etaTs);
     $('rates').innerHTML = [
       ['近 10 分钟速度', fmtCN(r10) + ' /分'], ['近 1 小时速度', fmtCN(r60) + ' /分'],
